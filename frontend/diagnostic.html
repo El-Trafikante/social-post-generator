@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Диагностика проблем</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .error { color: red; background: #ffe6e6; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { color: green; background: #e6ffe6; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .info { color: blue; background: #e6f3ff; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Диагностика системы</h1>
+    
+    <div id="results"></div>
+    
+    <button onclick="testAPI()">Тест API</button>
+    <button onclick="testElements()">Тест элементов</button>
+    <button onclick="testNetwork()">Тест сети</button>
+    <button onclick="runAllTests()">Запустить все тесты</button>
+    
+    <script>
+        const results = document.getElementById('results');
+        
+        function log(message, type = 'info') {
+            const div = document.createElement('div');
+            div.className = type;
+            div.innerHTML = `${new Date().toLocaleTimeString()}: ${message}`;
+            results.appendChild(div);
+        }
+        
+        async function testAPI() {
+            log('🔍 Тестирование API...');
+            
+            try {
+                const response = await fetch('/api/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ API Health: ${data.message}`, 'success');
+                } else {
+                    log(`❌ API Health failed: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ API Health error: ${error.message}`, 'error');
+            }
+            
+            try {
+                const response = await fetch('/api/test', { method: 'POST' });
+                if (response.ok) {
+                    const data = await response.json();
+                    log(`✅ API Test: ${data.post}`, 'success');
+                } else {
+                    log(`❌ API Test failed: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                log(`❌ API Test error: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testElements() {
+            log('🔍 Тестирование элементов DOM...');
+            
+            const elements = [
+                'postForm', 'generateBtn', 'testBtn', 'result', 
+                'generatedPost', 'charCount', 'copyBtn', 'error'
+            ];
+            
+            elements.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    log(`✅ Элемент #${id} найден`, 'success');
+                } else {
+                    log(`❌ Элемент #${id} НЕ найден`, 'error');
+                }
+            });
+        }
+        
+        async function testNetwork() {
+            log('🔍 Тестирование сетевых запросов...');
+            
+            try {
+                const response = await fetch('/style.css');
+                log(`CSS статус: ${response.status} ${response.ok ? '✅' : '❌'}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                log(`❌ CSS ошибка: ${error.message}`, 'error');
+            }
+            
+            try {
+                const response = await fetch('/script.js');
+                log(`JS статус: ${response.status} ${response.ok ? '✅' : '❌'}`, response.ok ? 'success' : 'error');
+            } catch (error) {
+                log(`❌ JS ошибка: ${error.message}`, 'error');
+            }
+        }
+        
+        function runAllTests() {
+            results.innerHTML = '';
+            log('🚀 Запуск полной диагностики...');
+            
+            testElements();
+            setTimeout(() => testNetwork(), 500);
+            setTimeout(() => testAPI(), 1000);
+        }
+        
+        // Автозапуск при загрузке
+        window.onload = () => {
+            setTimeout(runAllTests, 500);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Генератор постов для соцсетей</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Генератор постов для соцсетей</h1>
+            <p>Создавайте привлекательные посты для социальных сетей на основе любой веб-страницы</p>
+        </header>
+
+        <main>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="url">📎 URL страницы:</label>
+                    <input 
+                        type="url" 
+                        id="url" 
+                        name="url" 
+                        required 
+                        placeholder="https://example.com"
+                        class="form-input"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="style">🎨 Стиль поста:</label>
+                    <select id="style" name="style" class="form-select">
+                        <option value="ироничный">😏 Ироничный</option>
+                        <option value="серьезный">🎯 Серьезный</option>
+                        <option value="мотивирующий">💪 Мотивирующий</option>
+                        <option value="веселый">😄 Веселый</option>
+                        <option value="провокационный">🔥 Провокационный</option>
+                        <option value="новостной">📰 Новостной</option>
+                        <option value="образовательный">🎓 Образовательный</option>
+                    </select>
+                </div>
+
+
+
+                <button type="submit" class="generate-btn" id="generateBtn">
+                    <span id="btnText">✨ Сгенерировать пост</span>
+                    <div id="spinner" class="spinner"></div>
+                </button>
+
+                <button type="button" class="test-btn" id="testBtn">
+                    🧪 Тестовый пост
+                </button>
+            </form>
+
+            <div id="result" class="result-section">
+                <div class="result-header">
+                    <h3>📝 Сгенерированный пост</h3>
+                    <div class="result-controls">
+                        <span id="charCount" class="char-count"></span>
+                        <button id="copyBtn" class="copy-btn">📋 Копировать</button>
+                    </div>
+                </div>
+                <div class="post-preview">
+                    <textarea 
+                        id="generatedPost" 
+                        placeholder="Здесь появится ваш пост..."
+                        readonly
+                    ></textarea>
+                </div>
+                <div id="error" class="error-message"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Создано с ❤️ для автоматизации SMM</p>
+            <div class="status">
+                <span id="status">🟢 API готов к работе</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
